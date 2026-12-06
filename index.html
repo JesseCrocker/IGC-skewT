@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IGC Skew-T</title>
+    <meta
+      name="description"
+      content="Turn paraglider and glider IGC flight logs into skew-T log-P soundings of the temperature and dewpoint your vario measured. Runs entirely in your browser; files are never uploaded."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply a saved light/dark choice before first paint (no flash).
+      try {
+        var saved = JSON.parse(localStorage.getItem('igc-skewt:settings:v1') || '{}');
+        if (saved && (saved.theme === 'light' || saved.theme === 'dark')) {
+          document.documentElement.setAttribute('data-theme', saved.theme);
+        }
+      } catch (e) {
+        /* storage unavailable: follow the OS theme */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p style="max-width: 36em; margin: 3em auto; padding: 0 16px; font: 16px/1.5 system-ui, sans-serif">
+        IGC Skew-T reads your IGC flight logs and draws them as a skew-T diagram entirely in your browser, so it
+        needs JavaScript. Please enable JavaScript and reload the page.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
