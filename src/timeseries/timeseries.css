@@ -1,0 +1,253 @@
+/* Time-series companion chart. Colours come only from the app's theme tokens;
+   flight colours are set inline from the series. */
+
+.ts-chart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--fg);
+}
+
+.ts-svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  /* Horizontal drags scrub the cursor; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ts-svg:focus {
+  outline: none;
+}
+
+.ts-svg:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.ts-svg text {
+  fill: var(--fg-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-svg .ts-empty {
+  font-size: 12px;
+}
+
+/* Grid and axes: solid hairlines, recessive. */
+.ts-grid line {
+  stroke: var(--grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.ts-grid .ts-rule {
+  stroke: var(--grid-strong);
+}
+
+.ts-grid .ts-zero {
+  stroke: var(--isotherm-zero);
+}
+
+.ts-takeoff {
+  stroke: var(--grid-strong);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+/* Excluded periods. */
+.ts-band {
+  fill: var(--excluded);
+  /* A tint, not a block: the faint excluded samples must stay readable. */
+  fill-opacity: 0.22;
+}
+
+.ts-lane-track {
+  stroke: var(--grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.ts-lane {
+  opacity: 0.6;
+}
+
+/* Data marks. */
+.ts-alt,
+.ts-temp,
+.ts-dew {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ts-alt {
+  stroke-width: 1.5;
+}
+
+.ts-temp {
+  stroke-width: 2;
+}
+
+.ts-dew {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  stroke-linecap: butt;
+}
+
+.ts-faint {
+  opacity: 0.3;
+}
+
+.ts-raw circle {
+  fill: none;
+  stroke-width: 1.25;
+  opacity: 0.85;
+}
+
+.ts-raw circle.ts-out {
+  opacity: 0.35;
+}
+
+/* Key (line styles), drawn in text ink because it describes every flight. */
+.ts-key line,
+.ts-key circle {
+  stroke: var(--fg-muted);
+  fill: none;
+}
+
+.ts-key .ts-key-line {
+  stroke-width: 2;
+}
+
+.ts-key .ts-key-dash {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.ts-key .ts-key-ring {
+  stroke-width: 1.25;
+}
+
+.ts-key .ts-key-lane {
+  fill: var(--fg-muted);
+  opacity: 0.6;
+}
+
+/* Hover. */
+.ts-overlay {
+  fill: transparent;
+  pointer-events: all;
+  cursor: crosshair;
+}
+
+.ts-cursor {
+  stroke: var(--crosshair);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.ts-dot {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.ts-tooltip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+  max-width: calc(100% - 4px);
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.ts-tooltip[hidden] {
+  display: none;
+}
+
+.ts-tt-head {
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+
+.ts-tt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ts-tt-key {
+  flex: none;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.ts-tt-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-tt-value {
+  flex: none;
+}
+
+/* On narrow charts the flight label truncates first, then the details. */
+.ts-tt-detail {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-tt-label {
+  flex: 0 100 auto;
+  min-width: 0;
+  max-width: 10em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.7;
+}
+
+.ts-tt-row:not(.ts-tt-primary) .ts-tt-value {
+  font-weight: 500;
+}
+
+.ts-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (forced-colors: active) {
+  .ts-band {
+    fill: GrayText;
+    opacity: 0.25;
+  }
+  .ts-cursor {
+    stroke: CanvasText;
+  }
+}
